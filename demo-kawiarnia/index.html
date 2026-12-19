@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cofferino Cup, koncept demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one visual world from their brand — deep bottle-green frame, white menu card, gold hairlines and prices */
+:root{
+  --green:#123d2b; --green-2:#1a5039; --paper:#ffffff; --ink:#18241d; --muted:#5d6b62;
+  --gold:#c9a24a; --gold-soft:#e7d39c; --line:#e3e8e4; --ground:#f5f7f4;
+  --display:"Forum","Times New Roman",serif; --body:"Manrope","Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;line-height:1.15;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--gold);color:#22190a;font-size:14px;padding:8px 0;text-align:center}
+.demo b{font-weight:700}
+</style>
+<div class="demo" role="note"><div class="wrap"><b>Koncept demo</b> dla Cofferino Cup. To nie jest oficjalna strona lokalu: układ i teksty są przykładowe.</div></div>
+
+<style>
+.top{background:var(--green);color:var(--paper);border-bottom:1px solid rgba(201,162,74,.35)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+.brand{font-family:var(--display);font-size:26px;letter-spacing:.08em;text-decoration:none;color:var(--gold-soft)}
+.top nav{display:flex;gap:22px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-size:15px;font-weight:500;color:rgba(255,255,255,.82);border-bottom:1px solid transparent;padding:2px 0}
+.top nav a:hover{color:#fff;border-bottom-color:var(--gold)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" id="top">COFFERINO CUP</a>
+    <nav aria-label="Sekcje strony">
+      <a href="#zyma">Menu zimowe</a>
+      <a href="#menu">Menu</a>
+      <a href="#kontakty">Jak nas znaleźć</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:radial-gradient(120% 140% at 85% 0%,var(--green-2) 0%,var(--green) 60%);color:var(--paper);padding:60px 0 52px}
+.hero .wrap{display:grid;gap:20px}
+.hero .eyebrow{color:var(--gold);font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-size:clamp(40px,8vw,72px);letter-spacing:.04em;color:var(--gold-soft)}
+.hero p{margin:0;max-width:52ch;font-size:19px;color:rgba(255,255,255,.88)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid var(--gold)}
+.btn.primary{background:var(--gold);color:#1d1608}
+.btn.ghost{color:var(--gold-soft)}
+.btn:hover{filter:brightness(1.08)}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:6px;font-size:15px;color:rgba(255,255,255,.9)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.dot.open{background:#6fd39b}
+.dot.closed{background:#e58a7a}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Kawiarnia · Lwów</span>
+    <h1>Cofferino Cup</h1>
+    <p>Poznaj smak kawowej magii razem z nami. Klasyka, autorskie napoje i sezonowe menu zimowe przy ul. I. Wyhowskiego 29B.</p>
+    <div class="btns">
+      <a class="btn primary" href="#menu">Zobacz menu</a>
+      <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=49.8229599,23.9685176">Wyznacz trasę</a>
+    </div>
+    <div class="status" aria-live="polite"><span class="dot" id="dot"></span><span id="statusText">Pn–Pt 08:00–21:00, Sb–Nd 10:00–21:00</span></div>
+  </div>
+</section>
+
+<style>
+.sec{padding:52px 0}
+.sec h2{font-size:clamp(30px,5vw,42px);color:var(--green)}
+.sec .lead{margin:8px 0 28px;color:var(--muted);max-width:62ch}
+.rule{width:56px;height:2px;background:var(--gold);margin:12px 0 0}
+.feature{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.fcard{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.fcard h3{font-size:22px;color:var(--green)}
+.fcard .price{font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.fcard .vol{font-size:14px;color:var(--muted)}
+</style>
+<section class="sec" id="zyma">
+  <div class="wrap">
+    <h2>Menu zimowe</h2>
+    <div class="rule"></div>
+    <p class="lead">Ciepłe sezonowe napoje, których warto spróbować, póki na dworze zimno.</p>
+    <div class="feature">
+      <article class="fcard"><h3>Gold Coffee</h3><span class="price">23 zł</span></article>
+      <article class="fcard"><h3>Kawa «Zimowa wiśnia»</h3><span class="price">22 zł</span></article>
+      <article class="fcard"><h3>Korzenne latte</h3><span class="price">20 zł</span></article>
+      <article class="fcard"><h3>Dyniowe latte</h3><span class="price">18 zł</span></article>
+      <article class="fcard"><h3>Klonowy Flat White</h3><span class="price">16 zł</span></article>
+      <article class="fcard"><h3>Kawa cytrusowa</h3><span class="price">13 zł</span></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.menuwrap{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px 40px}
+.cat h3{font-size:24px;color:var(--green);padding-bottom:6px;border-bottom:1px solid var(--gold);margin-bottom:10px}
+.cat ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cat li{display:flex;align-items:baseline;gap:8px;font-size:15.5px}
+.cat li .n{flex:0 1 auto;min-width:0}
+.cat li .lead-dots{flex:1 1 auto;border-bottom:1px dotted #b9c4bd;transform:translateY(-4px);min-width:12px}
+.cat li .p{flex:0 0 auto;font-weight:700;font-variant-numeric:tabular-nums;color:var(--green)}
+.cat .sub{font-size:13.5px;color:var(--muted);margin:2px 0 0}
+.mnote{margin-top:28px;font-size:14px;color:var(--muted)}
+</style>
+<section class="sec menuwrap" id="menu">
+  <div class="wrap">
+    <h2>Menu</h2>
+    <div class="rule"></div>
+    <p class="lead">Przy dwóch cenach pierwsza dotyczy mniejszej, a druga większej porcji.</p>
+    <div class="cols">
+
+      <div class="cat"><h3>Black Coffee</h3><ul>
+        <li><span class="n">Espresso</span><span class="lead-dots"></span><span class="p">8</span></li>
+        <li><span class="n">Doppio</span><span class="lead-dots"></span><span class="p">11</span></li>
+        <li><span class="n">Americano</span><span class="lead-dots"></span><span class="p">10 / 13</span></li>
+        <li><span class="n">Kawa przelewowa</span><span class="lead-dots"></span><span class="p">12</span></li>
+        <li><span class="n">Kawa bezkofeinowa</span><span class="lead-dots"></span><span class="p">12</span></li>
+        <li><span class="n">Americano z mlekiem</span><span class="lead-dots"></span><span class="p">12</span></li>
+      </ul></div>
+
+      <div class="cat"><h3>White Coffee</h3><ul>
+        <li><span class="n">Cappuccino</span><span class="lead-dots"></span><span class="p">13 / 15</span></li>
+        <li><span class="n">Latte</span><span class="lead-dots"></span><span class="p">15 / 17</span></li>
+        <li><span class="n">Mega latte</span><span class="lead-dots"></span><span class="p">27</span></li>
+        <li><span class="n">Flat White</span><span class="lead-dots"></span><span class="p">15</span></li>
+        <li><span class="n">Kawa RAF</span><span class="lead-dots"></span><span class="p">16 / 20</span></li>
+      </ul></div>
+
+      <div class="cat"><h3>Author's Coffee</h3><ul>
+        <li><span class="n">Latte Bounty</span><span class="lead-dots"></span><span class="p">23</span></li>
+        <li><span class="n">Bananowe latte</span><span class="lead-dots"></span><span class="p">23</span></li>
+        <li><span class="n">Latte z M&amp;M's</span><span class="lead-dots"></span><span class="p">23</span></li>
+        <li><span class="n">Latte Snickers</span><span class="lead-dots"></span><span class="p">23</span></li>
+        <li><span class="n">Waniliowo-lawendowy RAF</span><span class="lead-dots"></span><span class="p">22</span></li>
+        <li><span class="n">Dubajska rozkosz</span><span class="lead-dots"></span><span class="p">23</span></li>
+        <li><span class="n">Truskawkowy pocałunek</span><span class="lead-dots"></span><span class="p">22</span></li>
+        <li><span class="n">Tiramisu Amore</span><span class="lead-dots"></span><span class="p">23</span></li>
+        <li><span class="n">Gruszka-karmel</span><span class="lead-dots"></span><span class="p">22</span></li>
+        <li><span class="n">Latte «Słony karmel» z popcornem</span><span class="lead-dots"></span><span class="p">23</span></li>
+      </ul><p class="sub">Na zimno lub na ciepło, do wyboru.</p></div>
+
+      <div class="cat"><h3>Kawa na zimno</h3><ul>
+        <li><span class="n">Espresso tonic</span><span class="lead-dots"></span><span class="p">18</span></li>
+        <li><span class="n">Iced latte</span><span class="lead-dots"></span><span class="p">18</span></li>
+        <li><span class="n">Bumble coffee</span><span class="lead-dots"></span><span class="p">22</span></li>
+        <li><span class="n">Matcha Orange</span><span class="lead-dots"></span><span class="p">22</span></li>
+        <li><span class="n">Affogato</span><span class="lead-dots"></span><span class="p">18</span></li>
+        <li><span class="n">Frappuccino</span><span class="lead-dots"></span><span class="p">20</span></li>
+        <li><span class="n">Cold brew</span><span class="lead-dots"></span><span class="p">12</span></li>
+      </ul></div>
+
+      <div class="cat"><h3>Gorące napoje</h3><ul>
+        <li><span class="n">Kakao naturalne</span><span class="lead-dots"></span><span class="p">14</span></li>
+        <li><span class="n">Kakao «Truskawkowy Baileys»</span><span class="lead-dots"></span><span class="p">20</span></li>
+        <li><span class="n">Matcha latte zielona</span><span class="lead-dots"></span><span class="p">20</span></li>
+        <li><span class="n">Matcha latte niebieska</span><span class="lead-dots"></span><span class="p">20</span></li>
+        <li><span class="n">Grzaniec</span><span class="lead-dots"></span><span class="p">20</span></li>
+        <li><span class="n">Poncz jabłkowy</span><span class="lead-dots"></span><span class="p">15</span></li>
+      </ul></div>
+
+      <div class="cat"><h3>Herbaty</h3><ul>
+        <li><span class="n">Herbata witaminowa</span><span class="lead-dots"></span><span class="p">20</span></li>
+        <li><span class="n">Herbata do wyboru</span><span class="lead-dots"></span><span class="p">10</span></li>
+      </ul><p class="sub">Witaminowa: imbirowa, owoce leśne, cytrusowa, orientalna, rokitnikowa. Do wyboru: czarne, zielone, owocowe, oolong, ziołowe.</p></div>
+
+      <div class="cat"><h3>Milkshake</h3><ul>
+        <li><span class="n">Waniliowy, truskawkowy, wiśnia, czekolada, banan</span><span class="lead-dots"></span><span class="p">17</span></li>
+      </ul></div>
+
+      <div class="cat"><h3>Zimne napoje</h3><ul>
+        <li><span class="n">Lemoniada</span><span class="lead-dots"></span><span class="p">13</span></li>
+        <li><span class="n">Smoothie</span><span class="lead-dots"></span><span class="p">23</span></li>
+        <li><span class="n">Mojito klasyczne</span><span class="lead-dots"></span><span class="p">13</span></li>
+        <li><span class="n">Mojito truskawkowe</span><span class="lead-dots"></span><span class="p">15</span></li>
+        <li><span class="n">Piña colada (b/a)</span><span class="lead-dots"></span><span class="p">22</span></li>
+        <li><span class="n">Tropik (b/a)</span><span class="lead-dots"></span><span class="p">23</span></li>
+        <li><span class="n">Kombucha</span><span class="lead-dots"></span><span class="p">13 / 13</span></li>
+      </ul><p class="sub">Lemoniady: klasyczna, mango-marakuja, kiwi, owoce leśne.</p></div>
+
+      <div class="cat"><h3>Napoje dla dzieci</h3><ul>
+        <li><span class="n">Kakao z piernikiem</span><span class="lead-dots"></span><span class="p">20</span></li>
+        <li><span class="n">Gorąca czekolada</span><span class="lead-dots"></span><span class="p">17</span></li>
+        <li><span class="n">Baby latte</span><span class="lead-dots"></span><span class="p">16</span></li>
+        <li><span class="n">Kakao Nesquik</span><span class="lead-dots"></span><span class="p">14</span></li>
+      </ul><p class="sub">Mleko roślinne od 5 zł, syropy 3 zł.</p></div>
+
+    </div>
+    <p class="mnote">Pozycje wzięto przykładowo z menu lokalu na Instagramie, a ceny orientacyjnie przeliczono na złote. Na prawdziwej stronie menu łatwo zaktualizować, gdy zmieniają się ceny lub sezon.</p>
+  </div>
+</section>
+
+<style>
+.contacts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px;display:grid;gap:12px}
+.box h3{font-size:24px;color:var(--green)}
+.box p{margin:0}
+.link{font-weight:700;color:var(--green);text-decoration-color:var(--gold);text-underline-offset:3px}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15.5px}
+.hours td{padding:6px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right}
+.hours tr.today td{font-weight:700;color:var(--green)}
+.hours tr.today td:first-child::after{content:" · dziś";font-weight:500;color:var(--gold)}
+</style>
+<section class="sec contacts" id="kontakty">
+  <div class="wrap">
+    <div class="box">
+      <h3>Adres</h3>
+      <p>ul. I. Wyhowskiego 29B<br>Lwów</p>
+      <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=49.8229599,23.9685176">Otwórz w Mapach Google</a>
+    </div>
+    <div class="box">
+      <h3>Godziny otwarcia</h3>
+      <table class="hours" aria-label="Godziny otwarcia">
+        <tbody>
+          <tr data-d="1"><td>Poniedziałek</td><td>08:00–21:00</td></tr>
+          <tr data-d="2"><td>Wtorek</td><td>08:00–21:00</td></tr>
+          <tr data-d="3"><td>Środa</td><td>08:00–21:00</td></tr>
+          <tr data-d="4"><td>Czwartek</td><td>08:00–21:00</td></tr>
+          <tr data-d="5"><td>Piątek</td><td>08:00–21:00</td></tr>
+          <tr data-d="6"><td>Sobota</td><td>10:00–21:00</td></tr>
+          <tr data-d="0"><td>Niedziela</td><td>10:00–21:00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box">
+      <h3>Instagram</h3>
+      <p>Nowości, sezonowe napoje i klimat lokalu.</p>
+      <a class="link" href="https://www.instagram.com/cofferino_cup">@cofferino_cup</a>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--green);color:rgba(255,255,255,.75);padding:28px 0 40px;font-size:14px}
+footer .brand-f{font-family:var(--display);letter-spacing:.08em;color:var(--gold-soft);font-size:20px;display:block;margin-bottom:6px}
+</style>
+<footer>
+  <div class="wrap">
+    <span class="brand-f">COFFERINO CUP</span>
+    Koncept demo strony dla Cofferino Cup. Nie jest oficjalną stroną lokalu. Teksty, zdjęcia i układ sekcji można zmienić według Twoich życzeń.
+  </div>
+</footer>
+
+<script>
+(function(){
+  try{
+    var tz='Europe/Kyiv', parts;
+    try{ parts=new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()); }
+    catch(e){ tz='Europe/Kiev'; parts=new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()); }
+    var get=function(t){for(var i=0;i<parts.length;i++){if(parts[i].type===t)return parts[i].value;}return '';};
+    var map={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+    var d=map[get('weekday')], h=parseInt(get('hour'),10)%24, m=parseInt(get('minute'),10);
+    var mins=h*60+m;
+    var openAt=function(day){return (day===0||day===6)?600:480;};
+    var close=1260;
+    var row=document.querySelector('.hours tr[data-d="'+d+'"]'); if(row) row.classList.add('today');
+    var dot=document.getElementById('dot'), txt=document.getElementById('statusText');
+    var fmt=function(x){var hh=Math.floor(x/60),mm=x%60;return (hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;};
+    if(mins>=openAt(d)&&mins<close){
+      dot.classList.add('open'); txt.textContent='Teraz otwarte, do 21:00';
+    }else{
+      dot.classList.add('closed');
+      var next = mins<openAt(d) ? 'dziś o '+fmt(openAt(d)) : 'jutro o '+fmt(openAt((d+1)%7));
+      txt.textContent='Teraz zamknięte, otwieramy '+next;
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
