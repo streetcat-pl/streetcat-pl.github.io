@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salon urody «Chwila» | Manicure, włosy, brwi, kosmetologia</title>
+<meta name="description" content="Salon urody: manicure i pedicure, strzyżenie i koloryzacja, brwi i rzęsy, kosmetologia. Zapis online i wygodne godziny.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf7f4; --card:#fff; --ink:#2b1f22; --muted:#7d6a6e;
+  --brand:#b5838d; --brand-dark:#8f5f69; --soft:#f3e6e3; --gold:#c9a66b;
+  --radius:20px; --shadow:0 12px 32px rgba(43,31,34,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:70px}
+a{color:inherit;text-decoration:none}
+.serif{font-family:'Cormorant Garamond',serif}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:rgba(251,247,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid #eee2de}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;letter-spacing:.04em}
+.logo span{color:var(--brand)}
+.menu{display:flex;gap:28px;font-weight:600;color:var(--muted);font-size:15px}
+.menu a:hover{color:var(--brand-dark)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:.2s}
+.btn-main{background:var(--ink);color:#fff}
+.btn-main:hover{background:var(--brand-dark)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid #dccbc7}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-dark)}
+.hero{padding:70px 0}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.kicker{color:var(--brand-dark);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-bottom:16px}
+h1{font-family:'Cormorant Garamond',serif;font-size:66px;line-height:1.02;font-weight:600;margin-bottom:20px}
+h1 i{color:var(--brand)}
+.lead{font-size:18px;color:var(--muted);max-width:500px;margin-bottom:30px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero-art{position:relative;height:460px}
+.blob{position:absolute;border-radius:50% 50% 46% 54% / 55% 45% 55% 45%}
+.b1{inset:0 40px 40px 0;background:linear-gradient(160deg,#e7c4c0,#b5838d)}
+.b2{width:170px;height:170px;right:0;bottom:0;background:linear-gradient(160deg,#f1dcc0,#c9a66b)}
+.hero-badge{position:absolute;left:24px;bottom:40px;background:#fff;border-radius:18px;padding:16px 20px;box-shadow:var(--shadow)}
+.hero-badge b{display:block;font-size:22px}
+.hero-badge span{color:var(--muted);font-size:13px}
+.hero-quote{position:absolute;top:44%;left:50%;transform:translate(-60%,-50%);color:#fff;font-family:'Cormorant Garamond',serif;font-size:40px;text-align:center;line-height:1.1}
+section{padding:70px 0}
+.sec-head{text-align:center;max-width:620px;margin:0 auto 44px}
+.sec-head h2{font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:600;line-height:1.1;margin-bottom:10px}
+.sec-head p{color:var(--muted)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cat{background:var(--card);border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow);transition:.25s}
+.cat:hover{transform:translateY(-4px)}
+.cat-ic{width:54px;height:54px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin-bottom:18px}
+.cat-ic svg{width:26px;height:26px;stroke:var(--brand-dark)}
+.cat h3{font-size:19px;margin-bottom:6px}
+.cat p{color:var(--muted);font-size:14px}
+.cat .from{margin-top:14px;font-weight:700;color:var(--brand-dark)}
+.price-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.plist{background:var(--card);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.plist h3{font-family:'Cormorant Garamond',serif;font-size:30px;margin-bottom:12px}
+.pi{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed #e8dad6}
+.pi:last-child{border-bottom:0}
+.pi b{white-space:nowrap}
+.masters{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.m{text-align:center}
+.m-ph{aspect-ratio:3/4;border-radius:var(--radius);margin-bottom:14px;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:46px;color:#fff}
+.m h3{font-size:17px}
+.m span{color:var(--muted);font-size:14px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.g{aspect-ratio:1;border-radius:16px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.stars{color:var(--gold);letter-spacing:2px;margin-bottom:10px}
+.rev p{font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.35;margin-bottom:14px}
+.rev b{color:var(--muted);font-size:14px}
+.book{background:var(--ink);color:#fff;border-radius:30px;padding:50px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.book h2{font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:600;line-height:1.05;margin-bottom:12px}
+.book p{opacity:.8}
+form{display:grid;gap:12px}
+input,select{width:100%;padding:15px 18px;border-radius:14px;border:0;font:inherit;font-size:15px;color:var(--ink)}
+form .btn{background:var(--brand);color:#fff}
+form .btn:hover{background:var(--gold)}
+.ok{display:none;background:#fff;color:var(--ink);padding:16px;border-radius:14px;font-weight:700;text-align:center}
+.contacts{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+.c-card{background:var(--card);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.c-line{margin-bottom:18px}
+.c-line small{display:block;color:var(--muted);font-size:13px}
+.c-line b{font-size:16px}
+.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.map{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);min-height:340px}
+.map iframe{width:100%;height:100%;min-height:340px;border:0}
+footer{padding:30px 0;text-align:center;color:var(--muted);font-size:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid #eee2de;display:none;grid-template-columns:repeat(3,1fr)}
+.bar a{padding:12px 4px;text-align:center;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bar svg{width:22px;height:22px}
+.bar .call{color:var(--brand-dark)} .bar .vb{color:#7360f2} .bar .tg{color:#229ed9}
+@media(max-width:900px){
+  .menu{display:none}
+  .hero{padding:36px 0}
+  .hero-grid,.book,.contacts,.price-wrap{grid-template-columns:1fr}
+  h1{font-size:46px}
+  .hero-art{height:300px}
+  .hero-quote{font-size:30px}
+  .cats,.masters{grid-template-columns:1fr 1fr}
+  .reviews{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .book{padding:32px 22px}
+  .sec-head h2,.book h2{font-size:36px}
+  section{padding:50px 0}
+  .bar{display:grid}
+  .nav .btn{padding:10px 16px;font-size:14px}
+}
+@media(min-width:901px){body{padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">Chwil<span>a</span></a>
+    <nav class="menu">
+      <a href="#services">Usługi</a>
+      <a href="#prices">Cennik</a>
+      <a href="#masters">Zespół</a>
+      <a href="#reviews">Opinie</a>
+      <a href="#contacts">Kontakt</a>
+    </nav>
+    <a href="#book" class="btn btn-main">Zapisz się</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">Salon urody</div>
+      <h1>Twoja <i>chwila</i> dla siebie</h1>
+      <p class="lead">Manicure, włosy, brwi i kosmetologia w jednym miejscu. Doświadczone specjalistki, sterylne narzędzia i przytulna atmosfera.</p>
+      <div class="hero-btns">
+        <a href="#book" class="btn btn-main">Zapisz się online</a>
+        <a href="#prices" class="btn btn-ghost">Zobacz cennik</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="hero-quote">beauty<br>&amp; care</div>
+      <div class="hero-badge"><b>4,9 ★</b><span>ponad 300 opinii w Google</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head"><h2>Usługi</h2><p>Wybierz jedną usługę lub połącz kilka podczas jednej wizyty.</p></div>
+    <div class="cats">
+      <div class="cat"><div class="cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M9 3h6v8a3 3 0 0 1-6 0z"/><path d="M12 14v7"/></svg></div><h3>Manicure i pedicure</h3><p>Frezarkowy i kombinowany, hybryda, zdobienia.</p><div class="from">od 140 zł</div></div>
+      <div class="cat"><div class="cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8L20 18M8.5 16L20 6"/></svg></div><h3>Włosy</h3><p>Strzyżenie, koloryzacja, zaawansowane techniki, pielęgnacja i stylizacja.</p><div class="from">od 130 zł</div></div>
+      <div class="cat"><div class="cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Brwi i rzęsy</h3><p>Regulacja, henna, laminacja brwi i rzęs.</p><div class="from">od 70 zł</div></div>
+      <div class="cat"><div class="cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div><h3>Kosmetologia</h3><p>Oczyszczanie twarzy, peelingi, zabiegi pielęgnacyjne.</p><div class="from">od 200 zł</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="prices" style="background:#fff">
+  <div class="wrap">
+    <div class="sec-head"><h2>Cennik</h2><p>Dokładna cena zależy od długości włosów i stopnia trudności.</p></div>
+    <div class="price-wrap">
+      <div class="plist">
+        <h3>Paznokcie</h3>
+        <div class="pi"><span>Manicure bez malowania</span><b>110 zł</b></div>
+        <div class="pi"><span>Manicure + hybryda</span><b>150 zł</b></div>
+        <div class="pi"><span>Przedłużanie paznokci</span><b>od 220 zł</b></div>
+        <div class="pi"><span>Pedicure + hybryda</span><b>180 zł</b></div>
+        <div class="pi"><span>Zdobienie (1 paznokieć)</span><b>od 10 zł</b></div>
+      </div>
+      <div class="plist">
+        <h3>Włosy i twarz</h3>
+        <div class="pi"><span>Strzyżenie damskie</span><b>od 130 zł</b></div>
+        <div class="pi"><span>Koloryzacja jednolita</span><b>od 280 zł</b></div>
+        <div class="pi"><span>Stylizacja</span><b>od 140 zł</b></div>
+        <div class="pi"><span>Regulacja + henna brwi</span><b>70 zł</b></div>
+        <div class="pi"><span>Laminacja rzęs</span><b>160 zł</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="masters">
+  <div class="wrap">
+    <div class="sec-head"><h2>Nasze specjalistki</h2></div>
+    <div class="masters">
+      <div class="m"><div class="m-ph" style="background:linear-gradient(160deg,#e7c4c0,#b5838d)">A</div><h3>Anna</h3><span>Stylistka paznokci</span></div>
+      <div class="m"><div class="m-ph" style="background:linear-gradient(160deg,#f1dcc0,#c9a66b)">W</div><h3>Wiktoria</h3><span>Fryzjerka-kolorystka</span></div>
+      <div class="m"><div class="m-ph" style="background:linear-gradient(160deg,#d9c7d8,#8f6f8e)">J</div><h3>Julia</h3><span>Stylistka brwi i rzęs</span></div>
+      <div class="m"><div class="m-ph" style="background:linear-gradient(160deg,#cfd9cf,#7b9580)">O</div><h3>Oksana</h3><span>Kosmetolożka</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="wrap">
+    <div class="sec-head"><h2>Nasze prace</h2><p>Tu pojawią się Twoje zdjęcia z Instagrama.</p></div>
+    <div class="gallery">
+      <div class="g" style="background:linear-gradient(135deg,#f3e6e3,#e7c4c0)"></div>
+      <div class="g" style="background:linear-gradient(135deg,#f1dcc0,#e3c79c)"></div>
+      <div class="g" style="background:linear-gradient(135deg,#e8dde8,#cdb8cc)"></div>
+      <div class="g" style="background:linear-gradient(135deg,#e7c4c0,#c99aa2)"></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head"><h2>Opinie</h2></div>
+    <div class="reviews">
+      <div class="rev"><div class="stars">★★★★★</div><p>Manicure trzyma się już trzy tygodnie, ani jednego odprysku. Anna to czarodziejka.</p><b>Katarzyna</b></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>W końcu znalazłam swoją kolorystkę. Kolor dokładnie taki, jak chciałam.</p><b>Helena</b></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>Bardzo przytulnie, poczęstowali kawą, zapisali na dogodną godzinę. Na pewno wrócę.</p><b>Irena</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <div class="book">
+      <div>
+        <h2>Zapisz się na dogodny termin</h2>
+        <p>Zostaw zgłoszenie, a recepcja skontaktuje się z Tobą i dobierze wolny termin.</p>
+      </div>
+      <form id="f">
+        <input type="text" placeholder="Twoje imię" required>
+        <input type="tel" placeholder="+48 ___ ___ ___" required>
+        <select>
+          <option>Manicure / pedicure</option>
+          <option>Włosy</option>
+          <option>Brwi i rzęsy</option>
+          <option>Kosmetologia</option>
+        </select>
+        <button class="btn" type="submit">Zapisz się</button>
+        <div class="ok" id="ok">Dziękujemy! Wkrótce się odezwiemy.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <div class="wrap">
+    <div class="sec-head"><h2>Kontakt</h2></div>
+    <div class="contacts">
+      <div class="c-card">
+        <div class="c-line"><small>Adres</small><b>ul. Kwiatowa 10</b></div>
+        <div class="c-line"><small>Telefon</small><b><a href="tel:+48500000000">+48 500 000 000</a></b></div>
+        <div class="c-line"><small>Godziny otwarcia</small><b>Codziennie 9:00–20:00</b></div>
+        <div class="socials">
+          <a class="btn btn-ghost" href="https://wa.me/48500000000">WhatsApp</a>
+          <a class="btn btn-ghost" href="https://t.me/">Telegram</a>
+          <a class="btn btn-ghost" href="https://instagram.com/">Instagram</a>
+        </div>
+      </div>
+      <div class="map"><iframe loading="lazy" src="https://maps.google.com/maps?q=Warszawa&z=13&output=embed" title="Mapa"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>© Salon urody «Chwila». Strona demonstracyjna.</footer>
+
+<div class="bar">
+  <a class="call" href="tel:+48500000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Zadzwoń</a>
+  <a class="vb" href="https://wa.me/48500000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>WhatsApp</a>
+  <a class="tg" href="https://t.me/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg>Telegram</a>
+</div>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('ok').style.display='block';
+  this.querySelector('button').style.display='none';
+});
+</script>
+</body>
+</html>
